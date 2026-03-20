@@ -7,7 +7,7 @@
 
 [LibvirtHost](https://github.com/user-attachments/assets/342b933d-a5a2-49fe-bc3f-428f60ec9c18)
 
-||Debian-derived (debian, ubuntu, Linux Mint) `apt install`|Red-hat derived (RHEL, Fedora, CentOS, SUSE) `dnf install`|
+||Debian-derived (debian, ubuntu, Linux Mint)<br> `apt install`|Red-hat derived (RHEL, Fedora, CentOS, SUSE)<br> `dnf install`|
 |---|---|---|
 |kvm acceleration|`qemu-kvm`|`qemu-kvm`*|
 |libvirt (daemon)**|`libvirt-daemon-system`|`libvirt`<br>* virtqemud<br>* virtinterfaced<br>* virtnetworkd<br>* virtnodevd<br>* virtnwfilterd<br>* virtsecretd<br>* virtstoraged<br>* virtproxyd|
@@ -27,7 +27,7 @@
 
 ## Commands
 * **virt-install**: create virtual machines
-* **virsh*: manage virtual machines
+* **virsh**: manage virtual machines
 * **virt-viewer**: open console to vm
 
 ### Create a new VM
