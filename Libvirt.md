@@ -16,6 +16,7 @@
 |virt-viewer(console)|`virt-viewer`|`virt-vierwer`|
 |!! end with:|`systemctl enable libvirtd`|`for driver in qemu interface network nodev nwfilter secret storage; do systemctl start virt${driver}d{-ro,-admin}.socket; done`|
 > *has a dependency on `qemu-img`, that is required also
+** debian-derived still uses monolithic libvirt, while Red Hat-derived has changed to modular libvirt
 !! `virt-host-validate`
 
 ## User groups
