@@ -27,7 +27,7 @@
 * _~/.ssh/authorized_keys_ <-permitted clients through SSH-keys
 
 # OpenSSH-client 
-## Authentication methods
+## Authentication
 * username/password
 * SSH-keys (generated on client)
 
@@ -36,15 +36,7 @@
 |1. Generate public(_id_rsa.pub_)/private(_id_rsa_) keypair on client|`ssh-keygen -t ecdsa`|
 |2. Add public key to _~/.ssh/authorized_keys_ on server|`ssh-copy-id -i ~/.ssh/id_rsa.pub ${username}@${ip address OR FQDN}`|
 |3. Restrict permissions to your private SSH key*|`chmod 600 ~/.ssh/id_rsa`|
-
 > *`chmod 700 ~/.ssh`
-
-## Commands
-* **ssh**: remote execution
-* **scp**: copying files between systems
-* **sftp**: interactive FTP over SSH --> `openssh-sftp-server` needs to be installed on server
-
-<img width="920" height="694" alt="image" src="https://github.com/user-attachments/assets/4e226ed2-161e-479a-ad8a-d4b683bd787c" />
 
 ## File locations
 !-> _~/.ssh_
@@ -53,3 +45,12 @@
 |_~/.ssh/known_hosts_|Any later attempts by a user to contact the server are authenticated using the stored key in the _known_hosts_ file.<br>->If the server should change its key, attempts to ssh to that system result in a refused connection and dire warnings.<br>->If the key has indeed changed, to be able to ssh to that address again, **remove the host's key** (the whole line) **from your _known_hosts_ file**.|
 |_~/.shh/config_|client config, specific to the user|
 |_/etc/ssh/ssh_config_|client config, for all users on the server|
+
+## Commands
+* **ssh**: remote execution
+* **scp**: copying files between systems
+* **sftp**: interactive FTP over SSH --> `openssh-sftp-server` needs to be installed on server
+
+<img width="920" height="694" alt="image" src="https://github.com/user-attachments/assets/4e226ed2-161e-479a-ad8a-d4b683bd787c" />
+
+
