@@ -36,7 +36,7 @@
 |_~/.shh/config_|client config, specific to the user|
 |_/etc/ssh/ssh_config_|client config, for all users on the server|
 
-### Authentication methods
+## Authentication methods
 * username/password
 * SSH-keys (generated on client)
 
@@ -48,7 +48,7 @@
 
 > *`chmod 700 ~/.ssh`
 
-### Commands
+## Commands
 * **ssh**: remote execution
 * **scp**: copying files between systems
 * **sftp**: interactive FTP over SSH --> `openssh-sftp-server` needs to be installed on server
