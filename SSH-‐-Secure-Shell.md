@@ -11,11 +11,6 @@
 > *depends on `openssh-sftp-server` package
 
 # OpenSSH-server 
-## File locations
-* _/etc/ssh/sshd_config_ <-config
-* _~/.ssh/authorized_keys_ <-permitted clients through SSH-keys
-
-## Server operations
 * `systemctl status sshd`
 * `systemctl enable sshd`
 * `systemctl start sshd`
@@ -27,15 +22,11 @@
 |Update SELinux|-|`semanage port -a -t ssh_port_t -p tcp 22`|
 > *Red hat-derived use firewalld, instead of ufw by debian-derived
 
-# OpenSSH-client 
 ## File locations
-!-> _~/.ssh_
-|File location|Description|
-|---|---|
-|_~/.ssh/known_hosts_|Any later attempts by a user to contact the server are authenticated using the stored key in the _known_hosts_ file.<br>->If the server should change its key, attempts to ssh to that system result in a refused connection and dire warnings.<br>->If the key has indeed changed, to be able to ssh to that address again, **remove the host's key** (the whole line) **from your _known_hosts_ file**.|
-|_~/.shh/config_|client config, specific to the user|
-|_/etc/ssh/ssh_config_|client config, for all users on the server|
+* _/etc/ssh/sshd_config_ <-config
+* _~/.ssh/authorized_keys_ <-permitted clients through SSH-keys
 
+# OpenSSH-client 
 ## Authentication methods
 * username/password
 * SSH-keys (generated on client)
@@ -55,4 +46,10 @@
 
 <img width="920" height="694" alt="image" src="https://github.com/user-attachments/assets/4e226ed2-161e-479a-ad8a-d4b683bd787c" />
 
-
+## File locations
+!-> _~/.ssh_
+|File location|Description|
+|---|---|
+|_~/.ssh/known_hosts_|Any later attempts by a user to contact the server are authenticated using the stored key in the _known_hosts_ file.<br>->If the server should change its key, attempts to ssh to that system result in a refused connection and dire warnings.<br>->If the key has indeed changed, to be able to ssh to that address again, **remove the host's key** (the whole line) **from your _known_hosts_ file**.|
+|_~/.shh/config_|client config, specific to the user|
+|_/etc/ssh/ssh_config_|client config, for all users on the server|
