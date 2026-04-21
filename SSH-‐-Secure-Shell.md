@@ -26,6 +26,8 @@
 * _/etc/ssh/sshd_config_ <-config
 * _~/.ssh/authorized_keys_ <-permitted clients through SSH-keys
 
+## Hardening
+
 # OpenSSH-client 
 ## Authentication
 * username/password
