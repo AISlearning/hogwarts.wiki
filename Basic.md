@@ -26,7 +26,8 @@ Important commands to know
 - netplan get
 
 With netplan you can set the interface name also: 
-> network:
+`
+network:
   version: 2
   renderer: networkd
   ethernets:
@@ -44,4 +45,5 @@ With netplan you can set the interface name also:
         - to: default
           via: 10.10.10.1
       set-name: LAN
+`
 its important to include the macaddress to the netplan config, since its required for set-name
