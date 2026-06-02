@@ -24,26 +24,7 @@ Important commands to know
 - netplan status -a
 - netplan try
 - netplan get
+[50-cloud-init.yaml](https://github.com/user-attachments/files/28516816/50-cloud-init.yaml)
 
-With netplan you can set the interface name also: 
-`
-network:
-  version: 2
-  renderer: networkd
-  ethernets:
-    eth_wan0:
-      match:
-        macaddress: aa:bb:cc:00:11:22
-      dhcp4: true
-      set-name: WAN
-    eth_lan0:
-      match:
-        macaddress: 11:22:33:aa:bb:cc
-      addresses:
-        - 10.10.10.55/24
-      routes:
-        - to: default
-          via: 10.10.10.1
-      set-name: LAN
-`
+With netplan you can set the interface name also: [50-cloud-init.yaml](https://github.com/user-attachments/files/28516816/50-cloud-init.yaml)
 its important to include the macaddress to the netplan config, since its required for set-name
