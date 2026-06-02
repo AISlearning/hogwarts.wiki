@@ -24,7 +24,6 @@ Important commands to know
 - netplan status -a
 - netplan try
 - netplan get
-[50-cloud-init.yaml](https://github.com/user-attachments/files/28516816/50-cloud-init.yaml)
 
 With netplan you can set the interface name also: [50-cloud-init.yaml](https://github.com/user-attachments/files/28516816/50-cloud-init.yaml)
 its important to include the macaddress to the netplan config, since its required for set-name
