@@ -18,7 +18,7 @@ Drivers are usually handled automatically by udev. Even though to check if all l
 - dmesg | grep -i USB
 
 # Network
-Netplan is the overarching managing tool for network. It can either manage Networkmanager (nmcli) or systemd-network (seen often as networkd), these daemons take care of networks in various distributions
+[Netplan](https://netplan.readthedocs.io/en/stable/netplan-yaml/#yaml-configuration ) is the overarching managing tool for network. It can either manage Networkmanager (nmcli) or systemd-network (seen often as networkd), these daemons take care of networks in various distributions
 Important commands to know
 - ip addr
 - netplan status -a
@@ -26,4 +26,4 @@ Important commands to know
 - netplan get
 
 With netplan you can set the interface name also: [50-cloud-init.yaml](https://github.com/user-attachments/files/28516816/50-cloud-init.yaml)
-its important to include the macaddress to the netplan config, since its required for set-name
+its important to include the macaddress to the netplan config, since its required for set-name.
