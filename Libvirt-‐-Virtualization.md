@@ -53,14 +53,15 @@ virsh undefine ${name-vm} --remove-all-storage` --> storage is located at: /var/
 [vSwitch.xml](https://github.com/user-attachments/files/28958876/vSwitch.xml)
 
 A virtual switch (bridge) is part of the virtual network. You can create the bridge with libvirt by including it in the xml file.
-'<forward dev='${name-NIC}' mode='nat'/>' or '<forward dev='${name-NIC}' mode='routed'/>'
-'<bridge name='${name-vSwitch}' stp='on' delay='0' />'
+`<forward dev='${name-NIC}' mode='nat'/>` or `<forward dev='${name-NIC}' mode='routed'/>`
+`<bridge name='${name-vSwitch}' stp='on' delay='0' />`
+
 https://wiki.libvirt.org/VirtualNetworking.html 
 
 or you can use netplan or brctl to create the virtual switch.
 in the xml file you define, to let libvirt know there is a bridge but not to manage it:
-'<forward mode='bridge'/>'
-'<bridge name='${name-vSwitch}'/>'
+`<forward mode='bridge'/>`
+`<bridge name='${name-vSwitch}'/>`
 
 #### brctl
 Install bridge-utils to use brctl
@@ -69,8 +70,10 @@ Install bridge-utils to use brctl
 
 #### Netplan
 [netplan_bridge.yaml](https://github.com/user-attachments/files/28958915/netplan_bridge.yaml)
-'sudo netplan try netplan_bridge.yaml'
+`sudo netplan try netplan_bridge.yaml`
 
 ## Also important to libvirt
-* ip route
+* ip route show
+* ip addr show
+* ip link show
 * iptables
