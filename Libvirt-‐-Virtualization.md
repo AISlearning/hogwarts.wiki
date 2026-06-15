@@ -34,16 +34,43 @@
 #### Ubuntu
 ISO = ./ubuntu-24.04.3-live-server-amd64.iso
 
-`virt-install --name ubuntu --memory 4096 --vcpus 2 --disk size=25 --os-variant ubuntu24.04 --network default --graphics none --console pty,target_type=serial --extra-args="console=ttyS0,115200n8 --- console=ttyS0,115200n8" --location ${ISO},kernel=casper/vmlinuz,initrd=casper/initrd`
+`virt-install --name ${name-vm} --memory 4096 --vcpus 2 --disk size=25 --os-variant ubuntu24.04 --network network=default --location ${ISO},kernel=casper/vmlinuz,initrd=casper/initrd --extra-args console=ttyS0 --noautoconsole`
 > -- os-variant is required
 
-> --console with extra-args doesn't work with --cdrom for the iso, so that's why --location is used
+> --extra-args doesn't work with --cdrom for the iso, so that's why --location is used
 
-> --location needs to have a clear indicator for the location of the kernel and initrd to boot, otherwise you won't get output in your console
+> --location needs to have a clear indicator for the location of the kernel and initrd to boot. It's saying: Boot this kernel/initrd from inside the ISO instead of using its bootloader --> kernel=casper/vmlinuz,initrd=casper/initrd
 
 ### Delete a VM
 `virsh destroy ${name-vm}
-virsh undefine ${name-vm} --remove-all-storage`
+virsh undefine ${name-vm} --remove-all-storage` --> storage is located at: /var/lib/libvirt/images/
 
 ### Console to VM
 `virsh console ${name-vm}`
+
+### Create a virtual network, bridge/virtual switch included
+`virsh net-define vSwitch.xml`
+[vSwitch.xml](https://github.com/user-attachments/files/28958876/vSwitch.xml)
+
+A virtual switch (bridge) is part of the virtual network. You can create the bridge with libvirt by including it in the xml file.
+'<forward dev='${name-NIC}' mode='nat'/>' or '<forward dev='${name-NIC}' mode='routed'/>'
+'<bridge name='${name-vSwitch}' stp='on' delay='0' />'
+https://wiki.libvirt.org/VirtualNetworking.html 
+
+or you can use netplan or brctl to create the virtual switch.
+in the xml file you define, to let libvirt know there is a bridge but not to manage it:
+'<forward mode='bridge'/>'
+'<bridge name='${name-vSwitch}'/>'
+
+#### brctl
+Install bridge-utils to use brctl
+`brctl addbr ${name-vSwitch}`
+`brctl addif ${name-NIC}`
+
+#### Netplan
+[netplan_bridge.yaml](https://github.com/user-attachments/files/28958915/netplan_bridge.yaml)
+'sudo netplan try netplan_bridge.yaml'
+
+## Also important to libvirt
+* ip route
+* iptables
