@@ -1,4 +1,3 @@
-# Setting up the host
 * kvm (kernel component)
 * **qemu**: facilitates host-vm communication
 * **libvirt**: hypervisor functionality (daemon + virsh)
@@ -22,16 +21,16 @@
 
 !! `virt-host-validate`
 
-## User groups
+# User groups
 * libvirt
 
-## Commands
+# Commands
 * **virt-install**: create virtual machines
 * **virsh**: manage virtual machines
 * **virt-viewer**: open console to vm
 
-### Create a new VM
-#### Ubuntu
+## Create a new VM
+### Ubuntu
 ISO = ./ubuntu-24.04.3-live-server-amd64.iso
 
 `virt-install --name ${name-vm} --memory 4096 --vcpus 2 --disk size=25 --os-variant ubuntu24.04 --network network=default --location ${ISO},kernel=casper/vmlinuz,initrd=casper/initrd --extra-args console=ttyS0 --noautoconsole`
@@ -44,14 +43,14 @@ ISO = ./ubuntu-24.04.3-live-server-amd64.iso
 Creating a dual interface vm is difficult to edit, so far I've only figured out how to attach two interfaces to a device during start. After it has started I'm unable to alter it.
 `virt-install --name=vRouter01 --memory 4096 --vcpus 2 --disk size=25 --os-variant ubuntu24.04 --network network=default,target.dev=R1_WAN --network network=LAN,target.dev=R1_LAN --noautoconsole --location ./iso/ubuntu-24.04.2-live-server-amd64.iso,kernel=casper/vmlinuz,initrd=casper/initrd --extra-args console=ttyS0`
 
-### Delete a VM
+## Delete a VM
 `virsh destroy ${name-vm}
 virsh undefine ${name-vm} --remove-all-storage` --> storage is located at: /var/lib/libvirt/images/
 
 ### Console to VM
 `virsh console ${name-vm}`
 
-### Create a virtual network, bridge/virtual switch included
+## Create a virtual network, bridge/virtual switch included
 `virsh net-define vSwitch.xml`
 [vSwitch.xml](https://github.com/user-attachments/files/28958876/vSwitch.xml)
 
@@ -66,16 +65,16 @@ in the xml file you define, to let libvirt know there is a bridge but not to man
 `<forward mode='bridge'/>`
 `<bridge name='${name-vSwitch}'/>`
 
-#### brctl
+### brctl
 Install bridge-utils to use brctl
 `brctl addbr ${name-vSwitch}`
 `brctl addif ${name-NIC}`
 
-#### Netplan
+### Netplan
 [netplan_bridge.yaml](https://github.com/user-attachments/files/28958915/netplan_bridge.yaml)
 `sudo netplan try netplan_bridge.yaml`
 
-## Also important to libvirt
+# Also important to libvirt
 * ip route show
 * ip addr show
 * ip link show
