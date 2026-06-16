@@ -52,6 +52,7 @@ Creating a dual interface vm is difficult to edit, so far I've only figured out 
 
 ## Delete a VM
 `virsh destroy ${name-vm}`
+
 `virsh undefine ${name-vm} --remove-all-storage` --> storage is located at: /var/lib/libvirt/images/
 
 ## Console to VM
@@ -62,8 +63,8 @@ Creating a dual interface vm is difficult to edit, so far I've only figured out 
 [vSwitch.xml](https://github.com/user-attachments/files/28958876/vSwitch.xml)
 
 A virtual switch (bridge) is part of the virtual network. You can create the bridge with libvirt by including it in the xml file.
-
 `<forward dev='${name-NIC}' mode='nat'/>` or `<forward dev='${name-NIC}' mode='routed'/>`
+
 `<bridge name='${name-vSwitch}' stp='on' delay='0' />`
 https://wiki.libvirt.org/VirtualNetworking.html 
 
