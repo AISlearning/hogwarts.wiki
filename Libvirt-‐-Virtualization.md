@@ -24,6 +24,12 @@
 # User groups
 * libvirt
 
+# Also important to libvirt
+* ip route show
+* ip addr show
+* ip link show
+* iptables
+
 # Commands
 * **virt-install**: create virtual machines
 * **virsh**: manage virtual machines
@@ -47,7 +53,7 @@ Creating a dual interface vm is difficult to edit, so far I've only figured out 
 `virsh destroy ${name-vm}
 virsh undefine ${name-vm} --remove-all-storage` --> storage is located at: /var/lib/libvirt/images/
 
-### Console to VM
+## Console to VM
 `virsh console ${name-vm}`
 
 ## Create a virtual network, bridge/virtual switch included
@@ -73,9 +79,3 @@ Install bridge-utils to use brctl
 ### Netplan
 [netplan_bridge.yaml](https://github.com/user-attachments/files/28958915/netplan_bridge.yaml)
 `sudo netplan try netplan_bridge.yaml`
-
-# Also important to libvirt
-* ip route show
-* ip addr show
-* ip link show
-* iptables
