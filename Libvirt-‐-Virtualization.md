@@ -47,11 +47,12 @@ ISO = ./ubuntu-24.04.3-live-server-amd64.iso
 > --location needs to have a clear indicator for the location of the kernel and initrd to boot. It's saying: Boot this kernel/initrd from inside the ISO instead of using its bootloader --> kernel=casper/vmlinuz,initrd=casper/initrd
 
 Creating a dual interface vm is difficult to edit, so far I've only figured out how to attach two interfaces to a device during start. After it has started I'm unable to alter it.
+
 `virt-install --name=vRouter01 --memory 4096 --vcpus 2 --disk size=25 --os-variant ubuntu24.04 --network network=default,target.dev=R1_WAN --network network=LAN,target.dev=R1_LAN --noautoconsole --location ./iso/ubuntu-24.04.2-live-server-amd64.iso,kernel=casper/vmlinuz,initrd=casper/initrd --extra-args console=ttyS0`
 
 ## Delete a VM
-`virsh destroy ${name-vm}
-virsh undefine ${name-vm} --remove-all-storage` --> storage is located at: /var/lib/libvirt/images/
+`virsh destroy ${name-vm}`
+`virsh undefine ${name-vm} --remove-all-storage` --> storage is located at: /var/lib/libvirt/images/
 
 ## Console to VM
 `virsh console ${name-vm}`
@@ -61,9 +62,9 @@ virsh undefine ${name-vm} --remove-all-storage` --> storage is located at: /var/
 [vSwitch.xml](https://github.com/user-attachments/files/28958876/vSwitch.xml)
 
 A virtual switch (bridge) is part of the virtual network. You can create the bridge with libvirt by including it in the xml file.
+
 `<forward dev='${name-NIC}' mode='nat'/>` or `<forward dev='${name-NIC}' mode='routed'/>`
 `<bridge name='${name-vSwitch}' stp='on' delay='0' />`
-
 https://wiki.libvirt.org/VirtualNetworking.html 
 
 or you can use netplan or brctl to create the virtual switch.
