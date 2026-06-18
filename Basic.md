@@ -3,6 +3,15 @@
 Press ctrl + Alt + [F1 - F8]
 > every F... is its own shell
 
+## User-wide variables
+~/.bashrc
+~/.profile
+Execute these scripts with `source ~/.profile`
+
+## Environment variables
+Never overwrite the existing $PATH, as it can break system commands. Instead, append your directory:
+`export PATH=$PATH:/opt/my_custom_tool/bin`
+
 # User and File Permissions
 ## File locations
 |||
