@@ -50,6 +50,9 @@ Creating a dual interface vm is difficult to edit, so far I've only figured out 
 
 `virt-install --name=${name-vm} --memory 4096 --vcpus 2 --disk size=25 --os-variant ubuntu24.04 --network network=default,target.dev=${name-vNIC} --network network=LAN,target.dev=${name-vNIC} --noautoconsole --location ./iso/ubuntu-24.04.2-live-server-amd64.iso,kernel=casper/vmlinuz,initrd=casper/initrd --extra-args console=ttyS0`
 
+### Debian
+virt-install --name ${name-vm} --memory 4096 --vcpus 2 --disk size=20 --os-variant debian13 --network network=default --location debian-13.5.0-amd64-netinst.iso --extra-args console=ttyS0 --noautoconsole
+
 ## Delete a VM
 `virsh destroy ${name-vm}`
 
