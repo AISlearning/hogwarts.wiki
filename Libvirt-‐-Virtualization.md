@@ -84,3 +84,14 @@ Install bridge-utils to use brctl
 ### Netplan
 [netplan_bridge.yaml](https://github.com/user-attachments/files/28958915/netplan_bridge.yaml)
 `sudo netplan try netplan_bridge.yaml`
+
+## NAT - Port Forwarding
+all incoming traffic to port 2222 are forwarded to this destination address on port 22
+`sudo iptables -t nat -A PREROUTING -p tcp --dport 2222 -j DNAT --to-destination ${vm-ipaddress}:22`
+
+Puts the forwarding rule at the top of the forwarding rules, forwarding rules go from top to bottom. Libvirt in its forwarding rules rejects all incoming traffic (it hasn't initiated itself) --> chain LIBVIRT_FWI
+`sudo iptables -I FORWARD 1 -p tcp -d ${vm-ipaddress} --dport 22 -j ACCEPT`
+
+`ssh -p 2222 ${username}@${libvirt_host-address}`
+
+
