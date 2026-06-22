@@ -3,15 +3,15 @@
 
 `sudo apt upgrade`
 
+`sudo apt install python3`
+
+`sudo apt install ansible`
+
 #ansible from the default apt repository is out of date, same for debian. So below 2 commands are debian and ubuntu only.
 ```
 sudo apt install software-properties-common # Installed by default
 sudo add-apt-repository --yes --update ppa:ansible/ansible 
 ```
-
-`sudo apt install python3`
-
-`sudo apt install ansible`
 
 ## User-only install
 `python3 -m pip install --user ansible`
