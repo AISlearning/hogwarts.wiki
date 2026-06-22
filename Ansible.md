@@ -4,23 +4,29 @@ https://docs.ansible.com/projects/ansible/latest/tips_tricks/ansible_tips_tricks
 ## Project folder structure
 <project-name>/
 |./group_vars/ # Apply variables to a group
+
 |--./group_vars/vars.yml # define all variables, including any sensitive ones. 
+
 |--./group_vars/vault.yml # encrypt the contents of the vault file with `ansible-vault encrypt vault.yml`
+
 `ansible-vault view vault.yml`
 `ansible-vault edit vault.yml`
 https://docs.ansible.com/projects/ansible/latest/tips_tricks/ansible_tips_tricks.html#keep-vaulted-variables-safely-visible
+
 |./host_vars/ # Apply variables to a single host
+
 |--./host_vars/vars.yml
 
 More info:
-[Variables](https://docs.ansible.com/projects/ansible/latest/plugins/vars.html)
-[Ansible Vault](https://docs.ansible.com/projects/ansible/latest/vault_guide/vault_encrypting_content.html)
+* [Variables](https://docs.ansible.com/projects/ansible/latest/plugins/vars.html)
+* [Ansible Vault](https://docs.ansible.com/projects/ansible/latest/vault_guide/vault_encrypting_content.html)
 
 # Variables
 Variables can be defined in:
 * inventory file
 * playbooks
 * variable file (default: group_vars/vars.yml host_vars/vars.yml)
+
 For vars to be called upon from a file, you need to enable the vars plugin in the config file:
 ```
 [defaults]
@@ -29,9 +35,10 @@ vars_plugins_enabled = host_group_vars
 ```
 https://docs.ansible.com/projects/ansible/latest/plugins/vars.html
 
-Variables can be called upon by placing it between double brackets '{{}}' and quotes (Jinja2 Templating). Quotes are exempted in sentences, because the sentence is already between quotes.
+Variables can be called upon by placing it between double brackets '{{}}' and quotes (Jinja2 Templating). 
+Quotes are exempted in sentences, because the sentence is already between quotes.
 
-## Precedence (where is the variable defined
+## Precedence (where is the variable defined)
 * Extra vars (commandline) --> `ansible-playbook playbook.yml --estra-vars "dns-server=10.5.5.6"`
 * Playbook Variables
 * Host Variables
@@ -40,13 +47,16 @@ https://docs.ansible.com/projects/ansible/latest/playbook_guide/playbooks_variab
 
 ## [Magic variables](https://docs.ansible.com/projects/ansible/latest/playbook_guide/playbooks_vars_facts.html#information-about-ansible-magic-variables)
 {{ host_vars['web2'].dns_server }}
+
 You use magic variables (hostvars, groups, group_names, inventory_hostname) to access variable values set for ansible. You van use hostvars for example to retrieve a value by a device that originally would be out of its scope. Or use group to retrieve all devices in a group, etc.
 
 This is set by you or as configuration, so gathering facts is not required for this!!
 
 ## Ansible facts
 {{ ansible_facts['devices']['xvda']['model'] }}
+
 Before running any task in a playbook Ansible runs a task called Gathering Facts. This retrieves all info from a device and is run by the Setup plugin. Gathering Facts is only run on the devices that you're targeting in the playbook.
+
 ```
 ---
 - name: Playbook
