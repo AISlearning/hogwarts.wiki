@@ -33,12 +33,26 @@ Precedence order of the config file:
 1. /etc/ansible/ansible.cfg
 
 These are a few sections, there are many more:
-* [defaults]
+```
+[defaults]
 inventory=/etc/ansible/hosts
+log_path = /var/log/ansible.log
+library = /usr/share/my_modules
 roles_path=/home/student/.ansible/roles:/usr/share/ansible/roles:/etc/ansible/roles
-* [inventory]
-* [privilege_escalation]
-* [paramiko_connection]
-* [ssh_connection]
-* [persistent_connection]
-* [colors]
+action_plugins = /usr/share/ansible/plugins/action
+
+gathering = implicit
+
+# SSH timeout
+timeout = 10
+forks = 5 # How many hosts should ansible target per time
+
+[inventory]
+enable_plugins = host_list, virtualbox, yaml, constructed
+
+[privilege_escalation]
+[paramiko_connection]
+[ssh_connection]
+[persistent_connection]
+[colors]
+```
