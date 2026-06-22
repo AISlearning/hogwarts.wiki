@@ -28,13 +28,15 @@ https://packaging.python.org/en/latest/guides/installing-using-pip-and-virtual-e
 # ansible.cfg
 Precedence order of the config file:
 1. ANSIBLE_CONFIG (environment variable if set): 
+
 export ANSIBLE_CONFIG="/...."
 $ANSIBLE_CONFIG ansible-playbook playbook.yml
 
 $ANSIBLE_CONFIG=/... ansible-playbook playbook.yml
-1. ansible.cfg (in the current directory)
-1. ~/.ansible.cfg (in the home directory)
-1. /etc/ansible/ansible.cfg
+
+2. ansible.cfg (in the current directory)
+3. ~/.ansible.cfg (in the home directory)
+4. /etc/ansible/ansible.cfg
 
 These are a few sections, there are many more:
 ```
