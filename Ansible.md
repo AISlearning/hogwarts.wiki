@@ -1,3 +1,131 @@
+# Best practices
+https://docs.ansible.com/projects/ansible/latest/tips_tricks/ansible_tips_tricks.html
+
+## Project folder structure
+<project-name>/
+|./group_vars/ # Apply variables to a group
+|--./group_vars/vars.yml # define all variables, including any sensitive ones. 
+|--./group_vars/vault.yml # encrypt the contents of the vault file with `ansible-vault encrypt vault.yml`
+`ansible-vault view vault.yml`
+`ansible-vault edit vault.yml`
+https://docs.ansible.com/projects/ansible/latest/tips_tricks/ansible_tips_tricks.html#keep-vaulted-variables-safely-visible
+|./host_vars/ # Apply variables to a single host
+|--./host_vars/vars.yml
+
+More info:
+[Variables](https://docs.ansible.com/projects/ansible/latest/plugins/vars.html)
+[Ansible Vault](https://docs.ansible.com/projects/ansible/latest/vault_guide/vault_encrypting_content.html)
+
+# Variables
+Variables can be defined in:
+* inventory file
+* playbooks
+* variable file (default: group_vars/vars.yml host_vars/vars.yml)
+For vars to be called upon from a file, you need to enable the vars plugin in the config file:
+```
+[defaults]
+
+vars_plugins_enabled = host_group_vars
+```
+https://docs.ansible.com/projects/ansible/latest/plugins/vars.html
+
+Variables can be called upon by placing it between double brackets '{{}}' and quotes (Jinja2 Templating). Quotes are exempted in sentences, because the sentence is already between quotes.
+
+## Precedence (where is the variable defined
+* Extra vars (commandline) --> `ansible-playbook playbook.yml --estra-vars "dns-server=10.5.5.6"`
+* Playbook Variables
+* Host Variables
+* Group Variables
+https://docs.ansible.com/projects/ansible/latest/playbook_guide/playbooks_variables.html#variable-precedence-where-should-i-put-a-variable
+
+## [Magic variables](https://docs.ansible.com/projects/ansible/latest/playbook_guide/playbooks_vars_facts.html#information-about-ansible-magic-variables)
+{{ host_vars['web2'].dns_server }}
+You use magic variables (hostvars, groups, group_names, inventory_hostname) to access variable values set for ansible. You van use hostvars for example to retrieve a value by a device that originally would be out of its scope. Or use group to retrieve all devices in a group, etc.
+
+This is set by you or as configuration, so gathering facts is not required for this!!
+
+## Ansible facts
+{{ ansible_facts['devices']['xvda']['model'] }}
+Before running any task in a playbook Ansible runs a task called Gathering Facts. This retrieves all info from a device and is run by the Setup plugin. Gathering Facts is only run on the devices that you're targeting in the playbook.
+```
+---
+- name: Playbook
+  hosts: all
+  gather_facts: false
+  tasks:
+  - debug:
+```
+By default gathering_facts is implicit, so always, unless you do gather_facts: false in the playbook. if you want to make it explicit you change it in the config file:
+```
+[defaults]
+
+gathering = explicit
+```
+https://docs.ansible.com/projects/ansible/latest/playbook_guide/playbooks_vars_facts.html#ansible-facts
+
+## Secrets
+
+# ansible.cfg
+`ansible-config dump` # Show the current used config settings
+
+Precedence order of the config file:
+1. ANSIBLE_CONFIG (environment variable if set)
+
+One-time use only 
+`$ANSIBLE_CONFIG=/... ansible-playbook playbook.yml`
+
+Persistent for entire shell session
+`export ANSIBLE_CONFIG="/...."` with
+`$ANSIBLE_CONFIG ansible-playbook playbook.yml`
+
+2. ansible.cfg (in the current directory)
+3. ~/.ansible.cfg (in the home directory)
+4. /etc/ansible/ansible.cfg
+
+You can also put individual key values as environment variable and give it when running a playbook. Check the documentation for the environment value naming: `$ANSIBLE_HOME=ansible.cfg ansible-playbook playbook.yml`
+<img width="351" height="43" alt="image" src="https://github.com/user-attachments/assets/3b51e1ff-0778-4674-8a68-973bfa9bd128" />
+https://docs.ansible.com/projects/ansible/latest/reference_appendices/config.html
+
+These are a few sections in the config file. Defaults is the most used section, there are many more:
+```
+[defaults]
+home = ~/.ansible # default root path for ansible config files on the controller
+inventory=/etc/ansible/hosts
+log_path = /var/log/ansible.log
+library = /usr/share/my_modules
+roles_path=/home/student/.ansible/roles:/usr/share/ansible/roles:/etc/ansible/roles
+action_plugins = /usr/share/ansible/plugins/action
+
+gathering = implicit
+
+# SSH timeout
+timeout = 10
+forks = 5 # How many hosts should ansible target per time
+
+host_key_checking=False
+[inventory]
+enable_plugins = host_list, virtualbox, yaml, constructed
+
+[privilege_escalation]
+[paramiko_connection]
+[ssh_connection]
+[persistent_connection]
+[colors]
+```
+
+# Inventory file
+* Default location for this file is /etc/ansible/hosts
+* `ansible-playbook playbook.yml -y inventory.yml` or `ansible-playbook playbook.yml -i inventory.ini`
+* use the inventory key in the [defaults] section of ansible.cfg -- see previous section: ansible.cfg
+## Inventory parameters
+```
+ansible_connection=ssh/winrm/localhost
+ansible_port=22/<whatever you choose>
+ansible_user=root/administrator
+ansible_ssh_pass=<clear-text password> # use Ansible vault to encrypt the password and make it more safe
+```
+For Windows its `ansible_pass=` instead of `ansible_ssh_pass=`
+
 # Installation
 `sudo apt update`
 
@@ -25,40 +153,3 @@ https://packaging.python.org/en/latest/guides/installing-using-pip-and-virtual-e
 
 `ansible --version`
 
-# ansible.cfg
-Precedence order of the config file:
-1. ANSIBLE_CONFIG (environment variable if set): 
-
-export ANSIBLE_CONFIG="/...."
-$ANSIBLE_CONFIG ansible-playbook playbook.yml
-
-$ANSIBLE_CONFIG=/... ansible-playbook playbook.yml
-
-2. ansible.cfg (in the current directory)
-3. ~/.ansible.cfg (in the home directory)
-4. /etc/ansible/ansible.cfg
-
-These are a few sections, there are many more:
-```
-[defaults]
-inventory=/etc/ansible/hosts
-log_path = /var/log/ansible.log
-library = /usr/share/my_modules
-roles_path=/home/student/.ansible/roles:/usr/share/ansible/roles:/etc/ansible/roles
-action_plugins = /usr/share/ansible/plugins/action
-
-gathering = implicit
-
-# SSH timeout
-timeout = 10
-forks = 5 # How many hosts should ansible target per time
-
-[inventory]
-enable_plugins = host_list, virtualbox, yaml, constructed
-
-[privilege_escalation]
-[paramiko_connection]
-[ssh_connection]
-[persistent_connection]
-[colors]
-```
