@@ -32,25 +32,13 @@ Precedence order of the config file:
 1. ~/.ansible.cfg (in the home directory)
 1. /etc/ansible/ansible.cfg
 
-These are the sections
-[defaults]
-[privilege_escalation]
-[persistent_connection]
-[connection]
-[colors]
-[selinux]
-[diff]
-[galaxy]
-[inventory]
-[netconf_connection]
-[paramiko_connection]
-[jinja2]
-[tags]
-
-
-
-
-
-
-
-
+These are a few sections, there are many more:
+* [defaults]
+inventory=/etc/ansible/hosts
+roles_path=/home/student/.ansible/roles:/usr/share/ansible/roles:/etc/ansible/roles
+* [inventory]
+* [privilege_escalation]
+* [paramiko_connection]
+* [ssh_connection]
+* [persistent_connection]
+* [colors]
