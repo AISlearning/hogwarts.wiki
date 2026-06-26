@@ -21,6 +21,29 @@ More info:
 * [Variables](https://docs.ansible.com/projects/ansible/latest/plugins/vars.html)
 * [Ansible Vault](https://docs.ansible.com/projects/ansible/latest/vault_guide/vault_encrypting_content.html)
 
+# Playbook
+A playbook is a list of dictionaries.
+You run it with: `ansible-playbook playbook.yml` and the following command might be useful: `ansible-playbook --help`.
+`ansible-doc -l`
+```
+---
+- 
+  name: playbook name
+  hosts: all
+  tasks:
+  - name:
+    command: # <-- This are modules
+```
+## Playbook verification
+* `ansible-playbook playbook.yml --check`
+previews playbook changes on host target without applying them.
+* `ansible-playbook playbook.yml --check --diff`
+Provides a before-and-after comparison of playbook changes (because of --check, without applying the changes)
+* `ansible-playbook playbook.yml --syntax-check`
+
+### Ansible-lint <-- styling, bugs, etc. detection
+Adhere to best practices in your code, can be configured according to your environment
+
 # Variables
 Variables can be defined in:
 * inventory file
@@ -75,7 +98,7 @@ https://docs.ansible.com/projects/ansible/latest/playbook_guide/playbooks_vars_f
 
 ## Secrets
 
-# ansible.cfg
+# config file -- ansible.cfg
 `ansible-config dump` # Show the current used config settings
 
 Precedence order of the config file:
