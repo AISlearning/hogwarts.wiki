@@ -127,6 +127,25 @@ Only run the task if condition is true
     loop: "{{ packages }}"
 ```
 As a result only nginx and mysql will be installed, since apache is set to required false.
+### Handlers aka notify
+Handlers get triggered by tasks in the playbook, only if there are system state or configuration changes associated to that task. This is done with notify
+```
+---
+-
+  name: Deploy application
+  hosts: application_servers
+  tasks:
+    - name: Copy application code
+      copy:
+        src: app_code/
+        dest: /opt/application/
+      notify: Restart Application Service # This notifies/ calls upon the handler if it has succesfully completed this task
+  handlers:
+    - name: Restart Application Service
+      service:
+        name: application_service
+        state: restarted
+```
 
 ## Register
 Take the output of a previous task to the next task
@@ -202,6 +221,16 @@ https://docs.ansible.com/projects/ansible/latest/playbook_guide/playbooks_vars_f
 
 ## Secrets
 
+# Plugins | [Index of modules and plugins](https://docs.ansible.com/projects/ansible/latest/collections/all_plugins.html#all-modules-and-plugins)
+Plugins allow you to communicate with third-parties, etc. and do more than ansible.builtin module (core functionality)
+* Dynamic Inventory plugin
+* Module Plugin
+* Action Plugins
+* Lookup Plugin
+* Filter Plugin
+* Connection Plugin
+* Callback Plugins
+
 # config file -- ansible.cfg
 `ansible-config dump` # Show the current used config settings
 
@@ -263,16 +292,6 @@ ansible_ssh_pass=<clear-text password> # use Ansible vault to encrypt the passwo
 ```
 For Windows its `ansible_pass=` instead of `ansible_ssh_pass=`
 
-# Plugins | [Index of modules and plugins](https://docs.ansible.com/projects/ansible/latest/collections/all_plugins.html#all-modules-and-plugins)
-Plugins allow you to communicate with third-parties, etc. and do more than ansible.builtin module (core functionality)
-* Dynamic Inventory plugin
-* Module Plugin
-* Action Plugins
-* Lookup Plugin
-* Filter Plugin
-* Connection Plugin
-* Callback Plugins
-
 # Installation
 `sudo apt update`
 
@@ -300,3 +319,38 @@ https://packaging.python.org/en/latest/guides/installing-using-pip-and-virtual-e
 
 `ansible --version`
 
+# Ansible Roles
+* Makse your code sharable/ reusable for others
+* Default location for your roles are in the current directory under the folder roles, and otherwise /etc/ansible/roles.
+* use the roles_path key in the [defaults] section of ansible.cfg -- see previous section: ansible.cfg, `roles_path = /etc/ansible/roles`
+* Check whcich roles you're using: `ansible-galaxy list`
+* Use a role: `ansible-galaxy install AISlearning.mysql`, and after you can define it in your playbook
+
+Run the following command to get the folder hierarchy/setup of a role, according to best practices: `ansible-galaxy init ${role-name}`. Below this setup is layed out. 
+
+|-- mysql
+|-- ./mysql/README.md
+|-- ./mysql/templates
+|-- ./mysql/tasks
+|-- ./mysql/handlers
+|-- ./mysql/vars # your variables
+|-- ./mysql/defaults # default variables
+|-- ./mysql/meta
+
+The playbook will look like this:
+```
+---
+  - 
+    name: Install and configure SQL servers
+    hosts: sql_servers
+    roles: # Or define it as an array instead of a dictionary
+      - role: mysql
+        become: yes
+        vars: mysql_user_name: db_user
+```
+
+# Ansible Collections
+* Package modules, roles, plugins, etc.
+* Used by vendors, third-party to distribute
+`ansible-galaxy collection install network.cisco`
+https://docs.ansible.com/projects/ansible/latest/collections/index.html
