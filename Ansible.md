@@ -261,6 +261,8 @@ The name is {{ first_name | default("James") }} {{ my_name }} => The name is Jam
 2
 ```
 https://docs.ansible.com/projects/ansible/latest/playbook_guide/playbooks_templating.html
+https://docs.ansible.com/projects/ansible/latest/playbook_guide/playbooks_filters.html
+https://jinja.palletsprojects.com/en/stable/
 
 # Plugins | [Index of modules and plugins](https://docs.ansible.com/projects/ansible/latest/collections/all_plugins.html#all-modules-and-plugins)
 Plugins allow you to communicate with third-parties, etc. and do more than ansible.builtin module (core functionality)
