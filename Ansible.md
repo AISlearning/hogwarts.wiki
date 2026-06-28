@@ -32,17 +32,84 @@ You run it with: `ansible-playbook playbook.yml` and the following command might
   hosts: all
   tasks:
   - name:
-    command: # <-- This are modules
+    apt: # <-- This are modules
+      name: nginx
+      state: present
 ```
 ## Playbook verification
 * `ansible-playbook playbook.yml --check`
 previews playbook changes on host target without applying them.
 * `ansible-playbook playbook.yml --check --diff`
 Provides a before-and-after comparison of playbook changes (because of --check, without applying the changes)
-* `ansible-playbook playbook.yml --syntax-check`
+* `ansible-playbook playbook.yml --syntax-check
 
 ### Ansible-lint <-- styling, bugs, etc. detection
 Adhere to best practices in your code, can be configured according to your environment
+
+## Conditionals 
+### loop
+```
+---
+- 
+  name: Install Softwares
+  hosts: all
+  vars:
+    packages:
+      - name: nginx
+      - name: mysql
+      - name: apache
+     
+  tasks:
+  - name:
+    apt: 
+      name: "{{ item.name }}"
+      state: present
+    loop: "{{ packages }}"
+```
+### when
+Only run the task if condition is true
+```
+---
+- 
+  name: Install Softwares
+  hosts: all
+  vars:
+    packages:
+      - name: nginx
+        required: True
+      - name: mysql
+        required: True
+      - name: apache
+        required: False
+     
+  tasks:
+  - name:
+    apt: 
+      name: "{{ item.name }}"
+      state: present
+    when: item.required == True
+    loop: "{{ packages }}"
+```
+As a result only nginx and mysql will be installed, since apache is set to required false.
+
+### Register
+Take the output of a previous task to the next task
+```
+---
+- 
+  name: Check the status and email if its down
+  hosts: localhost   
+  tasks:
+  - name: Check service status
+    command: service httpd status
+    register: command_output # With register you create the command_output variable and write the output of the task to this variable
+
+  - mail:
+    to: admin@company.com
+    subject: Service Alert
+    body: Httpd Service is down
+    when: command_output.stdout.find('down') != -1
+```
 
 # Variables
 Variables can be defined in:
@@ -77,6 +144,7 @@ This is set by you or as configuration, so gathering facts is not required for t
 
 ## Ansible facts
 {{ ansible_facts['devices']['xvda']['model'] }}
+{{ ansible_facts['os_family'] }} aka ansible_os_family
 
 Before running any task in a playbook Ansible runs a task called Gathering Facts. This retrieves all info from a device and is run by the Setup plugin. Gathering Facts is only run on the devices that you're targeting in the playbook.
 
