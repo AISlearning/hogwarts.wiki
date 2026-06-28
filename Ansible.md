@@ -46,9 +46,27 @@ Provides a before-and-after comparison of playbook changes (because of --check, 
 ### Ansible-lint <-- styling, bugs, etc. detection
 Adhere to best practices in your code, can be configured according to your environment
 
-## Conditionals 
-### loop
+## [Loop](https://docs.ansible.com/projects/ansible/latest/playbook_guide/playbooks_loops.html#loops)
 ```
+# Loop of array
+---
+- 
+  name: Install Softwares
+  hosts: all
+  vars:
+    packages:
+      - nginx
+      - mysql
+      - apache
+     
+  tasks:
+  - name:
+    apt: 
+      name: "{{ item }}"
+      state: present
+    loop: "{{ packages }}"
+
+# Loop of dictionary
 ---
 - 
   name: Install Softwares
@@ -66,6 +84,24 @@ Adhere to best practices in your code, can be configured according to your envir
       state: present
     loop: "{{ packages }}"
 ```
+Loops can also be created with with_*. This signifies a [lookup_plugin](https://docs.ansible.com/projects/ansible/latest/plugins/lookup.html#lookup-plugins) 
+```
+# Loop of array
+---
+- 
+  name: Install Softwares
+  hosts: all     
+  tasks:
+  - name:
+    apt: 
+      name: "{{ item }}"
+      state: present
+    with_items:
+      - nginx
+      - apache
+      - mysql
+```
+## [Conditionals](https://docs.ansible.com/projects/ansible/latest/playbook_guide/playbooks_conditionals.html)
 ### when
 Only run the task if condition is true
 ```
@@ -92,7 +128,7 @@ Only run the task if condition is true
 ```
 As a result only nginx and mysql will be installed, since apache is set to required false.
 
-### Register
+## Register
 Take the output of a previous task to the next task
 ```
 ---
@@ -226,6 +262,16 @@ ansible_user=root/administrator
 ansible_ssh_pass=<clear-text password> # use Ansible vault to encrypt the password and make it more safe
 ```
 For Windows its `ansible_pass=` instead of `ansible_ssh_pass=`
+
+# Plugins | [Index of modules and plugins](https://docs.ansible.com/projects/ansible/latest/collections/all_plugins.html#all-modules-and-plugins)
+Plugins allow you to communicate with third-parties, etc. and do more than ansible.builtin module (core functionality)
+* Dynamic Inventory plugin
+* Module Plugin
+* Action Plugins
+* Lookup Plugin
+* Filter Plugin
+* Connection Plugin
+* Callback Plugins
 
 # Installation
 `sudo apt update`
