@@ -222,6 +222,27 @@ https://docs.ansible.com/projects/ansible/latest/playbook_guide/playbooks_vars_f
 ## Secrets
 
 # Templates/ Jinja2
+add .j2 as an extension, so if you template index.html the jinja template will be index.html.j2
+```
+# playbook.yml
+-
+  hosts: web_servers
+  tasks:
+    - name: copy indez.yhml to remote server
+      tempalte:
+        src: index.html.j2
+        dest: /var/www/nginx-default/index.html
+
+
+# index.html.j2
+<!DOCTYPE html>
+<html>
+<body>
+This is {{ inventory_name }} Server
+</body>
+</html>
+```
+
 
 ```
 # Filters: String manipulation
