@@ -221,6 +221,47 @@ https://docs.ansible.com/projects/ansible/latest/playbook_guide/playbooks_vars_f
 
 ## Secrets
 
+# Templates/ Jinja2
+
+```
+# Filters: String manipulation
+The name is {{ my_name }} => The name is Bond
+The name is {{ my_name | upper }} => The name is BOND
+The name is {{ my_name | lower }} => The name is bond
+The name is {{ my_name | title }} => The name is Bond
+The name is {{ my_name | replace("Bond", Bourne") }} => The name is BOND
+The name is {{ first_name | default("James") }} {{ my_name }} => The name is James Bond
+
+# Filters: Lists and Sets
+{{ [1, 2, 3] | min }} =>1
+{{ [1, 2, 3] | max }} =>3
+{{ [1, 2, 3] | unique }} =>1,2,3
+{{ [1, 2, 3] | union([4,5]) }} =>1,2,3,4,5
+{{ 100 | random }} =>random number within 0-100
+{{ ["The", "name", "is", "Bond"] | join(" ") }} => The name is Bond
+
+# For loops
+{% for number in [0,1,2,3,4] %}
+{{ number }}
+{% endfor %}
+
+0
+1
+2
+3
+4
+
+# Conditionals (If-else)
+{% for number in [0,1,2,3,4] %}
+{% if number == 2%}
+{{ number }}
+{% endif %}
+{% enfor %}
+
+2
+```
+https://docs.ansible.com/projects/ansible/latest/playbook_guide/playbooks_templating.html
+
 # Plugins | [Index of modules and plugins](https://docs.ansible.com/projects/ansible/latest/collections/all_plugins.html#all-modules-and-plugins)
 Plugins allow you to communicate with third-parties, etc. and do more than ansible.builtin module (core functionality)
 * Dynamic Inventory plugin
